@@ -20,6 +20,11 @@ def main() -> int:
     api_key_env = os.environ.get("FREEHAND_BENCH_API_KEY_ENV", "SHIM_KEY")
     effort = os.environ.get("FREEHAND_BENCH_EFFORT", "high")
 
+    # The key is read from the environment by the provider, and the task
+    # container does not carry it: set it here, where this process is the
+    # container's agent.
+    os.environ.setdefault(api_key_env, os.environ.get("FREEHAND_BENCH_API_KEY", "none"))
+
     overrides = {
         "model": model,
         "provider": provider,
